@@ -72,13 +72,14 @@ export const MEDIA_COLLECTIONS: Record<MediaCollectionId, MediaCollectionConfig>
       badge: "Cultos dominicales",
       heading: "Transmisiones del domingo",
       description:
-        "Primer y segundo culto dominical en video. Revive la adoración y la predicación cuando no pudiste estar presente.",
+        "Culto dominical en video. Revive la adoración y la predicación cuando no pudiste estar presente.",
       featuredLabel: "Últimos cultos",
       listLabel: "Cultos disponibles",
       emptyLabel: "cultos",
       queries: [
         { q: "Primer Culto", titleRegex: /primer\s+culto/i },
         { q: "Segundo Culto", titleRegex: /segundo\s+culto/i },
+        { q: "Culto Domingo", titleRegex: /culto\s+domingo/i },
       ],
     },
     prayer: {
@@ -113,9 +114,10 @@ export function extractClassNumber(title: string): number {
 
 export function getSundayServiceKind(
   title: string,
-): "primer" | "segundo" | null {
+): "primer" | "segundo" | "unico" | null {
   if (/primer\s+culto/i.test(title)) return "primer";
   if (/segundo\s+culto/i.test(title)) return "segundo";
+  if (/culto\s+domingo/i.test(title)) return "unico";
   return null;
 }
 

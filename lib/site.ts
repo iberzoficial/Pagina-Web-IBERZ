@@ -24,7 +24,7 @@ export const siteConfig = {
   },
   sameAs: [
     "https://www.facebook.com/iberzoficial/",
-    "https://youtube.com/@iglesiabautistaelredentorzacam",
+    "https://www.youtube.com/@iberzoficial",
     "https://www.instagram.com/iberzoficial/",
     "https://www.instagram.com/cbiberz",
   ],
@@ -33,7 +33,7 @@ export const siteConfig = {
     classesPlaylistUrl:
       "https://music.youtube.com/playlist?list=PLoxl3jPkHFnS5gQ8EECpgOZErsfHu5TU0&si=wpOLKg_tFxX0RpeU",
     youtubeChannelUrl:
-      "https://www.youtube.com/@IglesiaBautistaElRedentorZacam",
+      "https://www.youtube.com/@iberzoficial",
   },
 } as const;
 

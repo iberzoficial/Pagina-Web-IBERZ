@@ -44,7 +44,7 @@ const scheduleEvents: ScheduleEvent[] = [
     icon: <FaChurch />,
     iconBg: "bg-[var(--color-accent)]",
     action: {
-      href: "https://www.youtube.com/@IglesiaBautistaElRedentorZacam",
+      href: "https://www.youtube.com/@iberzoficial",
       label: "Ver transmisión",
       external: true,
       icon: <FaYoutube />,

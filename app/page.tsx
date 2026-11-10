@@ -153,7 +153,7 @@ export default function Home() {
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.3fr_1fr] lg:gap-6">
             <Reveal>
               <a
-                href="https://youtube.com/@iglesiabautistaelredentorzacam?si=6YVpjUo7lGU77nQb"
+                href="https://www.youtube.com/@iberzoficial"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group relative flex h-full min-h-[18rem] flex-col justify-end overflow-hidden rounded-2xl p-7 text-white transition-transform duration-300 hover:scale-[1.01] sm:p-9"
@@ -391,7 +391,7 @@ export default function Home() {
               <FaFacebookF />
             </a>
             <a
-              href="https://youtube.com/@iglesiabautistaelredentorzacam?si=6YVpjUo7lGU77nQb"
+              href="https://www.youtube.com/@iberzoficial"
               target="_blank"
               rel="noopener noreferrer"
               className="flex h-9 w-9 items-center justify-center rounded-lg transition-colors hover:bg-white/10 hover:text-white"

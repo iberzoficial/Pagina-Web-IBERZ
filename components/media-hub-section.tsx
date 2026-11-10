@@ -256,6 +256,9 @@ export default function MediaHubSection() {
   const latestSegundo = sortedDesc.find(
     (video) => getSundayServiceKind(video.title) === "segundo",
   );
+  const latestSundayKind = latest ? getSundayServiceKind(latest.title) : null;
+  const sundayHasTwoServices =
+    latestSundayKind === "primer" || latestSundayKind === "segundo";
 
   const listVideos = useMemo(() => {
     if (collection !== "sunday" || sundayFilter === "all") return sortedAsc;
@@ -364,11 +367,16 @@ export default function MediaHubSection() {
                     <p className="text-xs font-bold uppercase tracking-widest text-church-400">
                       {config.featuredLabel}
                     </p>
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      {[
-                        { label: "1° Culto", video: latestPrimer },
-                        { label: "2° Culto", video: latestSegundo },
-                      ].map(({ label, video }) => (
+                    <div
+                      className={`grid grid-cols-1 gap-4 ${sundayHasTwoServices ? "sm:grid-cols-2" : ""}`}
+                    >
+                      {(sundayHasTwoServices
+                        ? [
+                            { label: "1° Culto", video: latestPrimer },
+                            { label: "2° Culto", video: latestSegundo },
+                          ]
+                        : [{ label: "Culto dominical", video: latest }]
+                      ).map(({ label, video }) => (
                         <div
                           key={label}
                           className="overflow-hidden rounded-2xl border border-[var(--color-charcoal-rule)] bg-[var(--color-charcoal-2)]/90"
