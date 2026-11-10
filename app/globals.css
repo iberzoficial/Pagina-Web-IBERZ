@@ -8,32 +8,33 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ── Variables de color ─────────────────────────────────────── */
+/* Paleta fiel al logo IBERZ: musgo oscuro + oro cálido (páginas de Biblia) + pergamino */
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
-  --church-50:  #f0fdf4;
-  --church-100: #dcfce7;
-  --church-200: #bbf7d0;
-  --church-400: #4ade80;
-  --church-500: #22c55e;
-  --church-600: #16a34a;
-  --church-700: #15803d;
-  --church-800: #166534;
-  --church-900: #14532d;
+  --background: #faf6ec;
+  --foreground: #2a2a1f;
+  --church-50:  #f4f1df;
+  --church-100: #e8e2be;
+  --church-200: #d4c98f;
+  --church-400: #9c8a3f;
+  --church-500: #6e7d3f;
+  --church-600: #5c7140;
+  --church-700: #4b5d34;
+  --church-800: #374528;
+  --church-900: #263019;
 }
 
 .dark {
-  --background: #020617;
-  --foreground: #e2e8f0;
-  --church-50:  #052e16;
-  --church-100: #14532d;
-  --church-200: #166534;
-  --church-400: #22c55e;
-  --church-500: #4ade80;
-  --church-600: #86efac;
-  --church-700: #4ade80;
-  --church-800: #bbf7d0;
-  --church-900: #dcfce7;
+  --background: #1c1b13;
+  --foreground: #ece6d2;
+  --church-50:  #23291a;
+  --church-100: #2e3420;
+  --church-200: #3a4428;
+  --church-400: #9fb36b;
+  --church-500: #b7c98a;
+  --church-600: #cfdba8;
+  --church-700: #9fb36b;
+  --church-800: #d7e0b8;
+  --church-900: #ecf0dd;
 }
 
 /* ── Tema en Tailwind ───────────────────────────────────────── */
@@ -54,10 +55,61 @@ body {
   font-family: var(--font-inter), Arial, Helvetica, sans-serif;
   /* Transición suave al cambiar de tema */
   transition: background-color 0.3s ease, color 0.3s ease;
+  position: relative;
+}
+
+/* Grano sutil de papel: rompe el plano uniforme de los fondos por defecto */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.dark body::before {
+  opacity: 0.05;
 }
 
 .font-serif {
-  font-family: var(--font-playfair), Georgia, serif;
+  font-family: var(--font-serif-display), Georgia, serif;
+  font-variation-settings: "SOFT" 40, "opsz" 72;
+}
+
+/* ── Parallax del hero ──────────────────────────────────────── */
+/* background-attachment: fixed se activa solo con puntero fino (desktop);
+   en touch (la mayoría del tráfico) se evita el jank conocido de iOS Safari */
+.hero-parallax {
+  background-attachment: scroll;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-parallax {
+    background-attachment: fixed;
+  }
+}
+
+/* ── Entrada del hero ───────────────────────────────────────── */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fade-up {
+  opacity: 0;
+  animation: fade-up 0.9s var(--ease-back) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    opacity: 1;
+    animation: none;
+  }
 }
 
 /* ── Scrollbar personalizado ────────────────────────────────── */
@@ -76,25 +128,34 @@ body {
   background: var(--church-500);
 }
 
-/* ── Tokens semánticos Hallmark ─────────────────────────────────── */
-/* macrostructure: Split Studio · tone: institucional-cálido · anchor hue: forest-green */
+/* ── Tokens semánticos ──────────────────────────────────────── */
+/* macrostructure: boletín dominical · tono: cálido-institucional · anchor: musgo + oro */
 :root {
-  --color-paper:       oklch(98.5% 0.006 142);
-  --color-paper-2:     oklch(95.5% 0.010 142);
-  --color-ink:         oklch(15% 0.028 152);
-  --color-ink-2:       oklch(44% 0.022 152);
-  --color-accent:      oklch(50.5% 0.137 150);
-  --color-accent-dim:  oklch(44% 0.118 150);
-  --color-accent-pale: oklch(96% 0.028 142);
-  --color-rule:        oklch(88% 0.014 142);
+  --color-paper:       #faf6ec;
+  --color-paper-2:     #f3ecd9;
+  --color-ink:         #2a2a1f;
+  --color-ink-2:       #5b5a48;
+  --color-accent:      #4b5d34;
+  --color-accent-dim:  #3b4a28;
+  --color-accent-pale: #e8e6cf;
+  --color-rule:        #dcd3b8;
+  --color-gold:        #c79a3b;
+  --color-gold-dim:    #a87e2c;
+  --color-charcoal:    #1c1b13;
+  --color-charcoal-2:  #27251a;
+  --color-charcoal-3:  #332f20;
+  --color-charcoal-rule: #3a3826;
   --ease-out:          cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-back:         cubic-bezier(0.34, 1.56, 0.64, 1);
   --dur-short:         180ms;
 }
 .dark {
-  --color-paper:       oklch(10% 0.018 152);
-  --color-paper-2:     oklch(14.5% 0.018 152);
-  --color-ink:         oklch(94% 0.008 142);
-  --color-ink-2:       oklch(62% 0.014 142);
-  --color-rule:        oklch(21% 0.024 152);
-  --color-accent-pale: oklch(17% 0.028 152);
+  --color-paper:       #211f15;
+  --color-paper-2:     #2a2819;
+  --color-ink:         #f1ecda;
+  --color-ink-2:       #c3bc9e;
+  --color-rule:        #3a3826;
+  --color-accent-pale: #2e3420;
+  --color-gold:        #d8b35c;
+  --color-gold-dim:    #c79a3b;
 }

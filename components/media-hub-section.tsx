@@ -169,16 +169,16 @@ function LoadingSkeleton({ videoMode }: { videoMode: boolean }) {
     <div className="space-y-3 animate-pulse" aria-hidden>
       {videoMode ? (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="h-44 rounded-2xl bg-slate-800/80" />
-          <div className="h-44 rounded-2xl bg-slate-800/80" />
+          <div className="h-44 rounded-2xl bg-[var(--color-charcoal-3)]/80" />
+          <div className="h-44 rounded-2xl bg-[var(--color-charcoal-3)]/80" />
         </div>
       ) : (
-        <div className="h-36 rounded-2xl bg-slate-800/80" />
+        <div className="h-36 rounded-2xl bg-[var(--color-charcoal-3)]/80" />
       )}
       <div className="space-y-2">
-        <div className="h-14 rounded-xl bg-slate-800/70" />
-        <div className="h-14 rounded-xl bg-slate-800/70" />
-        <div className="h-14 rounded-xl bg-slate-800/70" />
+        <div className="h-14 rounded-xl bg-[var(--color-charcoal-3)]/70" />
+        <div className="h-14 rounded-xl bg-[var(--color-charcoal-3)]/70" />
+        <div className="h-14 rounded-xl bg-[var(--color-charcoal-3)]/70" />
       </div>
     </div>
   );
@@ -272,26 +272,29 @@ export default function MediaHubSection() {
   return (
     <section
       id="medios"
-      className="scroll-mt-24 border-t border-slate-800 bg-slate-950 py-14 text-white dark:bg-slate-950 sm:py-20"
+      className="scroll-mt-24 relative overflow-hidden border-t border-[var(--color-charcoal-rule)] bg-[var(--color-charcoal)] py-16 text-white dark:bg-[var(--color-charcoal)] sm:py-28"
     >
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -right-6 -top-10 select-none font-serif text-[10rem] font-bold leading-none text-white/[0.035] sm:text-[15rem]"
+      >
+        Medios
+      </span>
       <div id="podcast" className="sr-only" aria-hidden />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 sm:mb-10">
-          <div className="mb-6 space-y-4 text-center">
-            <span className="inline-flex rounded-full border border-church-500/25 bg-church-500/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-church-400">
-              Medios
-            </span>
-          <h2 className="font-serif text-3xl font-bold leading-tight sm:text-4xl">
-            Edificación en audio y video
-          </h2>
-            <p className="mx-auto max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+          <div className="mb-6 max-w-2xl space-y-3 border-l-2 border-[var(--church-700)] pl-5 sm:pl-6">
+            <h2 className="font-serif text-3xl font-bold leading-tight sm:text-4xl">
+              Edificación en audio y video
+            </h2>
+            <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
               Clases bíblicas, cultos dominicales y cultos de oración. Elige una
               colección para escuchar o ver el contenido más reciente.
             </p>
           </div>
 
-          <div className="sticky top-16 z-20 -mx-4 overflow-x-auto bg-slate-950/95 px-4 py-2 backdrop-blur-md sm:static sm:mx-0 sm:overflow-visible sm:bg-transparent sm:px-0 sm:py-0 sm:backdrop-blur-none">
-            <div className="flex flex-nowrap justify-center gap-2 sm:flex-wrap">
+          <div className="sticky top-16 z-20 -mx-4 overflow-x-auto bg-[var(--color-charcoal)]/95 px-4 py-2 backdrop-blur-md sm:static sm:mx-0 sm:overflow-visible sm:bg-transparent sm:px-0 sm:py-0 sm:backdrop-blur-none">
+            <div className="flex flex-nowrap gap-2 sm:flex-wrap">
               {(Object.keys(MEDIA_COLLECTIONS) as MediaCollectionId[]).map(
                 (id) => {
                   const item = MEDIA_COLLECTIONS[id];
@@ -304,7 +307,7 @@ export default function MediaHubSection() {
                       className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-colors ${
                         active
                           ? "bg-[var(--church-700)] text-white"
-                          : "border border-slate-700 bg-slate-900 text-slate-300 hover:border-[var(--church-700)] hover:text-white"
+                          : "border border-[var(--color-charcoal-rule)] bg-[var(--color-charcoal-2)] text-slate-300 hover:border-[var(--church-700)] hover:text-white"
                       }`}
                     >
                       <CollectionIcon id={id} />
@@ -318,7 +321,40 @@ export default function MediaHubSection() {
         </div>
 
         <div className="grid grid-cols-1 items-start gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] xl:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)]">
-          <div className="order-2 space-y-6 lg:order-1">
+          <div className="space-y-4 border-l-2 border-[var(--church-700)] pl-5 lg:order-2">
+            <span className="text-sm font-semibold text-church-400">
+              {config.badge}
+            </span>
+            <h3 className="font-serif text-2xl font-bold leading-tight sm:text-3xl">
+              {config.heading}
+            </h3>
+            <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
+              {config.description}
+            </p>
+            {config.playlistUrl ? (
+              <a
+                href={config.playlistUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-bold text-slate-900 transition-colors hover:bg-[var(--church-100)] sm:w-auto"
+              >
+                <FaHeadphones className="mr-2" />
+                Abrir playlist
+              </a>
+            ) : isVideoMode ? (
+              <a
+                href={siteConfig.media.youtubeChannelUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-bold text-slate-900 transition-colors hover:bg-[var(--church-100)] sm:w-auto"
+              >
+                <FaYoutube className="mr-2" />
+                Abrir canal
+              </a>
+            ) : null}
+          </div>
+
+          <div className="space-y-6 lg:order-1">
             {loading ? (
               <LoadingSkeleton videoMode={isVideoMode} />
             ) : (
@@ -335,7 +371,7 @@ export default function MediaHubSection() {
                       ].map(({ label, video }) => (
                         <div
                           key={label}
-                          className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90"
+                          className="overflow-hidden rounded-2xl border border-[var(--color-charcoal-rule)] bg-[var(--color-charcoal-2)]/90"
                         >
                           {video?.thumbnail ? (
                             // eslint-disable-next-line @next/next/no-img-element
@@ -345,7 +381,7 @@ export default function MediaHubSection() {
                               className="aspect-video w-full object-cover"
                             />
                           ) : (
-                            <div className="flex aspect-video items-center justify-center bg-slate-800 text-slate-500">
+                            <div className="flex aspect-video items-center justify-center bg-[var(--color-charcoal-3)] text-slate-500">
                               <FaYoutube className="text-3xl" />
                             </div>
                           )}
@@ -380,14 +416,14 @@ export default function MediaHubSection() {
                       href={siteConfig.media.youtubeChannelUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700 px-4 py-2.5 text-sm font-bold transition-colors hover:border-[var(--church-700)] hover:text-[var(--church-400)] sm:w-auto"
+                      className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--color-charcoal-rule)] px-4 py-2.5 text-sm font-bold transition-colors hover:border-[var(--church-700)] hover:text-[var(--church-400)] sm:w-auto"
                     >
                       <FaYoutube className="text-red-500" />
                       Ver todos los cultos en YouTube
                     </a>
                   </div>
                 ) : (
-                  <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 sm:p-6">
+                  <div className="rounded-2xl border border-[var(--color-charcoal-rule)] bg-[var(--color-charcoal-2)]/90 p-4 sm:p-6">
                     <p className="mb-2 text-xs font-bold uppercase tracking-widest text-church-400">
                       {config.featuredLabel}
                     </p>
@@ -420,7 +456,7 @@ export default function MediaHubSection() {
                   </div>
                 )}
 
-                <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 sm:p-6">
+                <div className="rounded-2xl border border-[var(--color-charcoal-rule)] bg-[var(--color-charcoal-2)]/80 p-4 sm:p-6">
                   <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                     <h4 className="text-xs font-bold uppercase tracking-widest text-slate-400">
                       {config.listLabel}
@@ -446,7 +482,7 @@ export default function MediaHubSection() {
                           className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
                             sundayFilter === value
                               ? "bg-white text-slate-900"
-                              : "border border-slate-700 text-slate-400 hover:text-white"
+                              : "border border-[var(--color-charcoal-rule)] text-slate-400 hover:text-white"
                           }`}
                         >
                           {label}
@@ -472,7 +508,7 @@ export default function MediaHubSection() {
                             href={href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group flex items-start gap-3 rounded-xl border border-slate-800 bg-slate-950 p-3.5 transition-colors hover:border-[var(--church-700)] hover:bg-[var(--church-900)]/20 sm:gap-4 sm:p-4"
+                            className="group flex items-start gap-3 rounded-xl border border-[var(--color-charcoal-rule)] bg-[var(--color-charcoal)] p-3.5 transition-colors hover:border-[var(--church-700)] hover:bg-[var(--church-900)]/20 sm:gap-4 sm:p-4"
                           >
                             {isVideoMode && video.thumbnail ? (
                               // eslint-disable-next-line @next/next/no-img-element
@@ -482,7 +518,7 @@ export default function MediaHubSection() {
                                 className="h-12 w-20 shrink-0 rounded-lg object-cover"
                               />
                             ) : (
-                              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-xs font-bold text-church-400">
+                              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--color-charcoal-2)] text-xs font-bold text-church-400">
                                 {listBadge(video, collection)}
                               </span>
                             )}
@@ -505,39 +541,6 @@ export default function MediaHubSection() {
                 </div>
               </>
             )}
-          </div>
-
-          <div className="order-1 space-y-5 lg:order-2">
-            <span className="inline-flex rounded-full border border-church-500/25 bg-church-500/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-church-400">
-              {config.badge}
-            </span>
-            <h3 className="font-serif text-2xl font-bold leading-tight sm:text-3xl">
-              {config.heading}
-            </h3>
-            <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
-              {config.description}
-            </p>
-            {config.playlistUrl ? (
-              <a
-                href={config.playlistUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-bold text-slate-900 transition-colors hover:bg-[var(--church-100)] sm:w-auto"
-              >
-                <FaHeadphones className="mr-2" />
-                Abrir playlist
-              </a>
-            ) : isVideoMode ? (
-              <a
-                href={siteConfig.media.youtubeChannelUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-bold text-slate-900 transition-colors hover:bg-[var(--church-100)] sm:w-auto"
-              >
-                <FaYoutube className="mr-2" />
-                Abrir canal
-              </a>
-            ) : null}
           </div>
         </div>
       </div>
