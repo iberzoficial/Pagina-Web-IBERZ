@@ -1,24 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { FaMoon, FaSun } from "react-icons/fa";
 
-export default function ThemeToggle() {
-  const [mounted, setMounted] = useState(false);
-  const [isDark, setIsDark] = useState(false);
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
 
-  useEffect(() => {
-    setIsDark(document.documentElement.classList.contains("dark"));
-    setMounted(true);
-  }, []);
+export default function ThemeToggle() {
+  // null en el servidor: el icono queda oculto hasta conocer el tema real.
+  const isDark = useSyncExternalStore<boolean | null>(
+    subscribe,
+    () => document.documentElement.classList.contains("dark"),
+    () => null,
+  );
 
   function toggleTheme() {
     const next = !isDark;
-    setIsDark(next);
     document.documentElement.classList.toggle("dark", next);
     try {
       localStorage.setItem("theme", next ? "dark" : "light");
-    } catch (_) {
+    } catch {
       /* silencio si localStorage no está disponible */
     }
   }
@@ -28,14 +32,14 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-label={isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-rule text-ink transition-colors hover:bg-paper-2"
     >
-      {!mounted ? (
+      {isDark === null ? (
         <FaMoon className="opacity-0" aria-hidden />
       ) : isDark ? (
-        <FaSun className="text-amber-400" />
+        <FaSun aria-hidden />
       ) : (
-        <FaMoon />
+        <FaMoon aria-hidden />
       )}
     </button>
   );

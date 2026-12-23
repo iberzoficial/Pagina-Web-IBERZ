@@ -2,20 +2,19 @@ import JsonLd from "@/components/json-ld";
 import MobileBottomNav from "@/components/mobile-bottom-nav";
 import ScrollProgress from "@/components/scroll-progress";
 import SiteHeader from "@/components/site-header";
-import { siteConfig } from "@/lib/site";
+import { baseOpenGraph, siteConfig } from "@/lib/site";
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const instrument = Instrument_Sans({
+  variable: "--font-instrument",
   subsets: ["latin"],
 });
 
-const fraunces = Fraunces({
-  variable: "--font-serif-display",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
-  axes: ["opsz", "SOFT", "WONK"],
 });
 
 export const metadata: Metadata = {
@@ -27,18 +26,10 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   keywords: [...siteConfig.keywords],
   openGraph: {
-    type: "website",
-    locale: siteConfig.locale,
+    ...baseOpenGraph,
     url: siteConfig.url,
-    siteName: siteConfig.shortName,
     title: `${siteConfig.name} (${siteConfig.shortName})`,
     description: siteConfig.description,
-    images: [
-      {
-        url: siteConfig.ogImagePath,
-        alt: `Logo ${siteConfig.shortName}`,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -65,7 +56,7 @@ export default function RootLayout({
     <html
       lang="es"
       suppressHydrationWarning
-      className={`${inter.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${instrument.variable} ${bricolage.variable} h-full antialiased`}
     >
       <head>
         <JsonLd />
@@ -76,6 +67,12 @@ export default function RootLayout({
         />
       </head>
       <body className="flex min-h-full flex-col pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0">
+        <a
+          href="#contenido"
+          className="sr-only rounded-lg bg-accent font-semibold text-paper focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:px-5 focus:py-3"
+        >
+          Saltar al contenido
+        </a>
         <ScrollProgress />
         <SiteHeader />
         {children}

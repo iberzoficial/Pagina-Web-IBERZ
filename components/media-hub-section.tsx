@@ -166,19 +166,19 @@ function CollectionIcon({ id }: { id: MediaCollectionId }) {
 
 function LoadingSkeleton({ videoMode }: { videoMode: boolean }) {
   return (
-    <div className="space-y-3 animate-pulse" aria-hidden>
+    <div className="space-y-3 motion-safe:animate-pulse" aria-hidden>
       {videoMode ? (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="h-44 rounded-2xl bg-[var(--color-charcoal-3)]/80" />
-          <div className="h-44 rounded-2xl bg-[var(--color-charcoal-3)]/80" />
+          <div className="h-44 rounded-2xl bg-paper-2" />
+          <div className="h-44 rounded-2xl bg-paper-2" />
         </div>
       ) : (
-        <div className="h-36 rounded-2xl bg-[var(--color-charcoal-3)]/80" />
+        <div className="h-36 rounded-2xl bg-paper-2" />
       )}
       <div className="space-y-2">
-        <div className="h-14 rounded-xl bg-[var(--color-charcoal-3)]/70" />
-        <div className="h-14 rounded-xl bg-[var(--color-charcoal-3)]/70" />
-        <div className="h-14 rounded-xl bg-[var(--color-charcoal-3)]/70" />
+        <div className="h-14 rounded-xl bg-paper-2" />
+        <div className="h-14 rounded-xl bg-paper-2" />
+        <div className="h-14 rounded-xl bg-paper-2" />
       </div>
     </div>
   );
@@ -273,30 +273,24 @@ export default function MediaHubSection() {
   }
 
   return (
-    <section
-      id="medios"
-      className="scroll-mt-24 relative overflow-hidden border-t border-[var(--color-charcoal-rule)] bg-[var(--color-charcoal)] py-16 text-white dark:bg-[var(--color-charcoal)] sm:py-28"
-    >
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -right-6 -top-10 select-none font-serif text-[10rem] font-bold leading-none text-white/[0.035] sm:text-[15rem]"
-      >
-        Medios
-      </span>
+    <section id="medios" className="on-deep py-16 sm:py-24">
       <div id="podcast" className="sr-only" aria-hidden />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 sm:mb-10">
-          <div className="mb-6 max-w-2xl space-y-3 border-l-2 border-[var(--church-700)] pl-5 sm:pl-6">
-            <h2 className="font-serif text-3xl font-bold leading-tight sm:text-4xl">
+      <p role="status" className="sr-only">
+        {loading ? "Cargando contenido…" : `${listVideos.length} ${config.emptyLabel}`}
+      </p>
+      <div className="shell">
+        <div className="mb-8 sm:mb-10 lg:grid lg:grid-cols-12 lg:items-end lg:gap-8">
+          <div className="mb-8 lg:col-span-7 lg:mb-0">
+            <h2 className="font-display text-4xl font-semibold tracking-[-0.03em] sm:text-6xl 2xl:text-7xl">
               Edificación en audio y video
             </h2>
-            <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
+            <p className="mt-4 max-w-prose text-lg leading-relaxed text-ink-2">
               Clases bíblicas, cultos dominicales y cultos de oración. Elige una
               colección para escuchar o ver el contenido más reciente.
             </p>
           </div>
 
-          <div className="sticky top-16 z-20 -mx-4 overflow-x-auto bg-[var(--color-charcoal)]/95 px-4 py-2 backdrop-blur-md sm:static sm:mx-0 sm:overflow-visible sm:bg-transparent sm:px-0 sm:py-0 sm:backdrop-blur-none">
+          <div className="sticky top-16 lg:col-span-5 z-20 -mx-4 overflow-x-auto bg-paper/95 px-4 py-2 backdrop-blur-md sm:static sm:mx-0 lg:flex lg:justify-end sm:overflow-visible sm:bg-transparent sm:px-0 sm:py-0 sm:backdrop-blur-none">
             <div className="flex flex-nowrap gap-2 sm:flex-wrap">
               {(Object.keys(MEDIA_COLLECTIONS) as MediaCollectionId[]).map(
                 (id) => {
@@ -306,11 +300,12 @@ export default function MediaHubSection() {
                     <button
                       key={id}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => selectCollection(id)}
-                      className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-colors ${
+                      className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold transition-colors ${
                         active
-                          ? "bg-[var(--church-700)] text-white"
-                          : "border border-[var(--color-charcoal-rule)] bg-[var(--color-charcoal-2)] text-slate-300 hover:border-[var(--church-700)] hover:text-white"
+                          ? "bg-accent text-paper"
+                          : "border border-rule text-ink-2 hover:border-accent hover:text-ink"
                       }`}
                     >
                       <CollectionIcon id={id} />
@@ -323,23 +318,26 @@ export default function MediaHubSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 items-start gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] xl:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)]">
-          <div className="space-y-4 border-l-2 border-[var(--church-700)] pl-5 lg:order-2">
-            <span className="text-sm font-semibold text-church-400">
-              {config.badge}
-            </span>
-            <h3 className="font-serif text-2xl font-bold leading-tight sm:text-3xl">
-              {config.heading}
-            </h3>
-            <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
-              {config.description}
-            </p>
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 2xl:gap-12">
+          <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <span className="inline-block rounded-full bg-accent-pale px-3.5 py-1 text-sm font-semibold text-accent">
+                  {config.badge}
+                </span>
+                <h3 className="mt-3 font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">
+                  {config.heading}
+                </h3>
+                <p className="mt-2 max-w-prose leading-relaxed text-ink-2">
+                  {config.description}
+                </p>
+              </div>
             {config.playlistUrl ? (
               <a
                 href={config.playlistUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-bold text-slate-900 transition-colors hover:bg-[var(--church-100)] sm:w-auto"
+                className="inline-flex w-full items-center justify-center rounded-lg bg-ink px-6 py-3 text-sm font-bold text-paper transition-opacity hover:opacity-90 sm:w-auto"
               >
                 <FaHeadphones className="mr-2" />
                 Abrir playlist
@@ -349,22 +347,21 @@ export default function MediaHubSection() {
                 href={siteConfig.media.youtubeChannelUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-bold text-slate-900 transition-colors hover:bg-[var(--church-100)] sm:w-auto"
+                className="inline-flex w-full items-center justify-center rounded-lg bg-ink px-6 py-3 text-sm font-bold text-paper transition-opacity hover:opacity-90 sm:w-auto"
               >
                 <FaYoutube className="mr-2" />
                 Abrir canal
               </a>
             ) : null}
-          </div>
+            </div>
 
-          <div className="space-y-6 lg:order-1">
             {loading ? (
               <LoadingSkeleton videoMode={isVideoMode} />
             ) : (
               <>
                 {isVideoMode ? (
-                  <div className="space-y-4">
-                    <p className="text-xs font-bold uppercase tracking-widest text-church-400">
+                  <div className="flex flex-1 flex-col gap-4">
+                    <p className="text-sm font-semibold text-accent">
                       {config.featuredLabel}
                     </p>
                     <div
@@ -379,7 +376,7 @@ export default function MediaHubSection() {
                       ).map(({ label, video }) => (
                         <div
                           key={label}
-                          className="overflow-hidden rounded-2xl border border-[var(--color-charcoal-rule)] bg-[var(--color-charcoal-2)]/90"
+                          className="overflow-hidden rounded-2xl bg-paper-2"
                         >
                           {video?.thumbnail ? (
                             // eslint-disable-next-line @next/next/no-img-element
@@ -389,19 +386,19 @@ export default function MediaHubSection() {
                               className="aspect-video w-full object-cover"
                             />
                           ) : (
-                            <div className="flex aspect-video items-center justify-center bg-[var(--color-charcoal-3)] text-slate-500">
+                            <div className="flex aspect-video items-center justify-center bg-accent-pale text-ink-2">
                               <FaYoutube className="text-3xl" />
                             </div>
                           )}
                           <div className="space-y-2 p-4">
-                            <p className="text-[11px] font-bold uppercase tracking-widest text-church-400">
+                            <p className="text-sm text-accent">
                               {label}
                             </p>
-                            <h3 className="text-sm font-bold leading-snug sm:text-base">
+                            <h4 className="text-base font-bold leading-snug sm:text-lg">
                               {video?.title ?? "Sin transmisiones recientes"}
-                            </h3>
+                            </h4>
                             {video && (
-                              <p className="text-xs text-slate-500">
+                              <p className="text-xs text-ink-2">
                                 {formatRelativeDate(video.publishedAt)}
                               </p>
                             )}
@@ -410,7 +407,7 @@ export default function MediaHubSection() {
                                 href={video.youtubeUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex w-full items-center justify-center rounded-xl bg-[var(--church-700)] px-4 py-2.5 text-sm font-bold transition-colors hover:bg-[var(--church-600)]"
+                                className="inline-flex w-full items-center justify-center rounded-lg bg-accent px-4 py-2.5 text-sm font-bold text-paper transition-colors hover:bg-accent-dim"
                               >
                                 <FaPlay className="mr-2 text-xs" />
                                 Ver en YouTube
@@ -424,27 +421,27 @@ export default function MediaHubSection() {
                       href={siteConfig.media.youtubeChannelUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--color-charcoal-rule)] px-4 py-2.5 text-sm font-bold transition-colors hover:border-[var(--church-700)] hover:text-[var(--church-400)] sm:w-auto"
+                      className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-rule px-4 py-2.5 text-sm font-bold transition-colors hover:border-accent hover:text-accent sm:w-auto"
                     >
                       <FaYoutube className="text-red-500" />
                       Ver todos los cultos en YouTube
                     </a>
                   </div>
                 ) : (
-                  <div className="rounded-2xl border border-[var(--color-charcoal-rule)] bg-[var(--color-charcoal-2)]/90 p-4 sm:p-6">
-                    <p className="mb-2 text-xs font-bold uppercase tracking-widest text-church-400">
+                  <div className="flex min-h-72 flex-1 flex-col justify-end rounded-3xl bg-paper-2 p-6 sm:p-10">
+                    <p className="mb-3 text-sm font-semibold text-accent">
                       {config.featuredLabel}
                     </p>
-                    <div className="mb-2 flex flex-col gap-3 sm:flex-row sm:items-center">
-                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--church-700)] text-white">
+                    <div className="flex flex-col gap-6">
+                      <span className="inline-flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-accent-pale text-accent [&>svg]:text-3xl">
                         <CollectionIcon id={collection} />
                       </span>
                       <div className="min-w-0">
-                        <h3 className="break-words text-lg font-bold sm:text-xl">
+                        <h4 className="break-words font-display text-3xl font-semibold leading-tight tracking-[-0.02em] sm:text-5xl">
                           {latest?.title ?? `Sin ${config.emptyLabel} disponibles`}
-                        </h3>
+                        </h4>
                         {latest && (
-                          <p className="mt-1 text-xs text-slate-500">
+                          <p className="mt-2 text-ink-2">
                             {formatRelativeDate(latest.publishedAt)}
                           </p>
                         )}
@@ -455,7 +452,7 @@ export default function MediaHubSection() {
                         href={latest.youtubeMusicUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-4 inline-flex w-full items-center justify-center rounded-xl bg-[var(--church-700)] px-4 py-2.5 text-sm font-bold transition-colors hover:bg-[var(--church-600)] sm:w-auto"
+                        className="mt-8 inline-flex w-full items-center justify-center self-start rounded-lg bg-bloom px-6 py-3.5 text-sm font-bold text-paper transition-colors hover:bg-bloom-dim sm:w-auto"
                       >
                         <FaPlay className="mr-2 text-xs" />
                         Escuchar en YouTube Music
@@ -463,13 +460,20 @@ export default function MediaHubSection() {
                     )}
                   </div>
                 )}
+              </>
+            )}
+          </div>
 
-                <div className="rounded-2xl border border-[var(--color-charcoal-rule)] bg-[var(--color-charcoal-2)]/80 p-4 sm:p-6">
+          <div className="flex min-w-0 flex-col lg:col-span-5">
+            {loading ? (
+              <LoadingSkeleton videoMode={false} />
+            ) : (
+                <div className="flex flex-1 flex-col rounded-3xl border border-rule p-4 sm:p-6">
                   <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                    <h4 className="text-xs font-bold uppercase tracking-widest text-slate-400">
+                    <h3 className="font-display text-2xl font-semibold">
                       {config.listLabel}
-                    </h4>
-                    <span className="shrink-0 text-xs font-semibold text-church-400">
+                    </h3>
+                    <span className="shrink-0 text-sm text-ink-2">
                       {listVideos.length} {config.emptyLabel}
                     </span>
                   </div>
@@ -486,11 +490,12 @@ export default function MediaHubSection() {
                         <button
                           key={value}
                           type="button"
+                          aria-pressed={sundayFilter === value}
                           onClick={() => setSundayFilter(value)}
                           className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
                             sundayFilter === value
-                              ? "bg-white text-slate-900"
-                              : "border border-[var(--color-charcoal-rule)] text-slate-400 hover:text-white"
+                              ? "bg-ink text-paper"
+                              : "border border-rule text-ink-2 hover:text-ink"
                           }`}
                         >
                           {label}
@@ -499,9 +504,9 @@ export default function MediaHubSection() {
                     </div>
                   )}
 
-                  <div className="custom-scrollbar max-h-80 space-y-2 overflow-y-auto pr-2 sm:max-h-96">
+                  <div className="custom-scrollbar max-h-96 divide-y divide-rule overflow-y-auto pr-2 lg:max-h-[30rem]">
                     {listVideos.length === 0 ? (
-                      <p className="text-sm text-slate-400">
+                      <p className="text-sm text-ink-2">
                         No hay {config.emptyLabel} para mostrar todavía.
                       </p>
                     ) : (
@@ -516,7 +521,7 @@ export default function MediaHubSection() {
                             href={href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group flex items-start gap-3 rounded-xl border border-[var(--color-charcoal-rule)] bg-[var(--color-charcoal)] p-3.5 transition-colors hover:border-[var(--church-700)] hover:bg-[var(--church-900)]/20 sm:gap-4 sm:p-4"
+                            className="group flex items-start gap-3 px-2 py-5 transition-colors hover:bg-paper-2 sm:gap-4"
                           >
                             {isVideoMode && video.thumbnail ? (
                               // eslint-disable-next-line @next/next/no-img-element
@@ -526,19 +531,19 @@ export default function MediaHubSection() {
                                 className="h-12 w-20 shrink-0 rounded-lg object-cover"
                               />
                             ) : (
-                              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--color-charcoal-2)] text-xs font-bold text-church-400">
+                              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent-pale text-sm font-bold text-accent">
                                 {listBadge(video, collection)}
                               </span>
                             )}
                             <span className="min-w-0 flex-1">
-                              <span className="block break-words text-sm font-semibold leading-snug text-slate-100">
+                              <span className="block break-words text-base font-semibold leading-snug 2xl:text-lg">
                                 {video.title}
                               </span>
-                              <span className="mt-1 block text-xs text-slate-500">
+                              <span className="mt-1 block text-xs text-ink-2">
                                 {formatRelativeDate(video.publishedAt)}
                               </span>
                             </span>
-                            <span className="mt-0.5 inline-flex shrink-0 items-center text-xs text-slate-500 transition-colors group-hover:text-church-400">
+                            <span className="mt-0.5 inline-flex shrink-0 items-center text-xs text-ink-2 transition-colors group-hover:text-accent">
                               <FaArrowUpRightFromSquare className="text-[10px]" />
                             </span>
                           </a>
@@ -547,7 +552,6 @@ export default function MediaHubSection() {
                     )}
                   </div>
                 </div>
-              </>
             )}
           </div>
         </div>

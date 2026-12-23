@@ -3,7 +3,7 @@
 import { ministryLinks } from "@/lib/ministries";
 import { mainNavLinks } from "@/lib/navigation";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   FaCalendarDays,
   FaFacebookMessenger,
@@ -29,9 +29,25 @@ const moreLinks = mainNavLinks.filter(
 export default function MobileBottomNav() {
   const [sheet, setSheet] = useState<SheetView>(null);
 
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
   function closeSheet() {
     setSheet(null);
   }
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!sheet) dialog?.close();
+    else if (!dialog?.open) dialog?.showModal();
+  }, [sheet]);
+
+  // A modal hidden by `md:hidden` would leave the page inert.
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    const onChange = () => desktop.matches && setSheet(null);
+    desktop.addEventListener("change", onChange);
+    return () => desktop.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = sheet ? "hidden" : "";
@@ -44,16 +60,16 @@ export default function MobileBottomNav() {
     <>
       <nav
         aria-label="Navegación principal móvil"
-        className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_rgba(15,23,42,0.08)] backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/95 md:hidden"
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-rule bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
       >
-        <div className="mx-auto grid max-w-lg grid-cols-5 px-2 pt-1">
+        <div className="shell grid grid-cols-5 pt-1">
           {quickLinks.map((link) => {
             const Icon = link.icon;
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className="flex flex-col items-center justify-center gap-1 rounded-xl px-1 py-2.5 text-[10px] font-semibold text-slate-600 transition-colors hover:text-[var(--church-700)] dark:text-slate-300 dark:hover:text-[var(--church-400)]"
+                className="flex flex-col items-center justify-center gap-1 rounded-lg px-1 py-2.5 text-[11px] font-medium text-ink-2 transition-colors hover:text-accent"
               >
                 <Icon className="text-base" />
                 <span>{link.label}</span>
@@ -67,10 +83,8 @@ export default function MobileBottomNav() {
               setSheet((current) => (current === "ministerios" ? null : "ministerios"))
             }
             aria-expanded={sheet === "ministerios"}
-            className={`flex flex-col items-center justify-center gap-1 rounded-xl px-1 py-2.5 text-[10px] font-semibold transition-colors ${
-              sheet === "ministerios"
-                ? "text-[var(--church-700)] dark:text-[var(--church-400)]"
-                : "text-slate-600 hover:text-[var(--church-700)] dark:text-slate-300 dark:hover:text-[var(--church-400)]"
+            className={`flex flex-col items-center justify-center gap-1 rounded-lg px-1 py-2.5 text-[11px] font-medium transition-colors ${
+              sheet === "ministerios" ? "bg-accent-pale text-accent" : "text-ink-2 hover:text-accent"
             }`}
           >
             <FaUsers className="text-base" />
@@ -81,10 +95,8 @@ export default function MobileBottomNav() {
             type="button"
             onClick={() => setSheet((current) => (current === "mas" ? null : "mas"))}
             aria-expanded={sheet === "mas"}
-            className={`flex flex-col items-center justify-center gap-1 rounded-xl px-1 py-2.5 text-[10px] font-semibold transition-colors ${
-              sheet === "mas"
-                ? "text-[var(--church-700)] dark:text-[var(--church-400)]"
-                : "text-slate-600 hover:text-[var(--church-700)] dark:text-slate-300 dark:hover:text-[var(--church-400)]"
+            className={`flex flex-col items-center justify-center gap-1 rounded-lg px-1 py-2.5 text-[11px] font-medium transition-colors ${
+              sheet === "mas" ? "bg-accent-pale text-accent" : "text-ink-2 hover:text-accent"
             }`}
           >
             <FaShareNodes className="text-base" />
@@ -93,25 +105,24 @@ export default function MobileBottomNav() {
         </div>
       </nav>
 
-      {sheet && (
-        <div className="fixed inset-0 z-[60] md:hidden">
-          <button
-            type="button"
-            aria-label="Cerrar menú"
-            onClick={closeSheet}
-            className="absolute inset-0 bg-slate-950/45 backdrop-blur-[2px]"
-          />
-
-          <div className="absolute inset-x-0 bottom-0 max-h-[78vh] overflow-y-auto rounded-t-3xl border border-slate-200 bg-white pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-2xl dark:border-slate-700 dark:bg-slate-900">
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white/95 px-4 py-4 backdrop-blur-md dark:border-slate-700 dark:bg-slate-900/95">
-              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+      <dialog
+        ref={dialogRef}
+        aria-labelledby="mobile-sheet-title"
+        onClose={closeSheet}
+        // Content fills the dialog box, so a click targeting the dialog is a backdrop click.
+        onClick={(event) => event.target === event.currentTarget && closeSheet()}
+        className="fixed inset-x-0 bottom-0 top-auto m-0 max-h-[78vh] w-full max-w-none overflow-y-auto rounded-t-3xl border-0 border-t border-rule bg-paper p-0 text-ink backdrop:bg-deep/60 backdrop:backdrop-blur-[2px] md:hidden"
+      >
+          <div className="pb-[calc(1rem+env(safe-area-inset-bottom))]">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-rule bg-paper px-4 py-4">
+              <h2 id="mobile-sheet-title" className="font-display text-lg font-semibold text-ink">
                 {sheet === "ministerios" ? "Ministerios" : "Más opciones"}
               </h2>
               <button
                 type="button"
                 onClick={closeSheet}
                 aria-label="Cerrar panel"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-200"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-rule text-ink"
               >
                 <FaXmark />
               </button>
@@ -124,7 +135,7 @@ export default function MobileBottomNav() {
                     key={link.href}
                     href={link.href}
                     onClick={closeSheet}
-                    className="block rounded-xl px-3 py-3 text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-[var(--church-700)] dark:text-slate-200 dark:hover:bg-slate-800"
+                    className="block rounded-lg px-3 py-3 text-base font-medium text-ink hover:bg-paper-2"
                   >
                     {link.label}
                   </Link>
@@ -137,7 +148,7 @@ export default function MobileBottomNav() {
                       key={link.href}
                       href={link.href}
                       onClick={closeSheet}
-                      className="block rounded-xl px-3 py-3 text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-[var(--church-700)] dark:text-slate-200 dark:hover:bg-slate-800"
+                      className="block rounded-lg px-3 py-3 text-base font-medium text-ink hover:bg-paper-2"
                     >
                       {link.label}
                     </Link>
@@ -148,7 +159,7 @@ export default function MobileBottomNav() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={closeSheet}
-                    className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--church-700)] px-4 py-3 text-sm font-semibold text-white hover:bg-[var(--church-600)]"
+                    className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 py-3 text-sm font-semibold text-paper hover:bg-accent-dim"
                   >
                     <FaFacebookMessenger />
                     Conectarse
@@ -157,8 +168,7 @@ export default function MobileBottomNav() {
               )}
             </div>
           </div>
-        </div>
-      )}
+      </dialog>
     </>
   );
 }

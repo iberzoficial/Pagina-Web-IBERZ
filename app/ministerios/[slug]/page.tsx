@@ -1,6 +1,6 @@
 import MinistryPageContent from "@/components/ministry-page-content";
 import { getMinistryBySlug } from "@/lib/ministries";
-import { siteConfig } from "@/lib/site";
+import { baseOpenGraph, siteConfig } from "@/lib/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -35,10 +35,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       canonical: canonicalPath,
     },
     openGraph: {
+      ...baseOpenGraph,
       title: `${title} | ${siteConfig.shortName}`,
       description,
       url: canonicalPath,
-      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | ${siteConfig.shortName}`,
+      description,
+      images: [siteConfig.ogImagePath],
     },
   };
 }

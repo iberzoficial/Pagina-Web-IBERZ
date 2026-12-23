@@ -37,6 +37,14 @@ export const siteConfig = {
   },
 } as const;
 
+// Page-level `openGraph` replaces the layout's object, so every page spreads this.
+export const baseOpenGraph = {
+  type: "website" as const,
+  locale: siteConfig.locale,
+  siteName: siteConfig.shortName,
+  images: [{ url: siteConfig.ogImagePath, alt: `Logo ${siteConfig.shortName}` }],
+};
+
 export function absoluteUrl(path = "/"): string {
   return new URL(path, siteConfig.url).toString();
 }

@@ -1,42 +1,31 @@
-import Reveal from "@/components/reveal";
+import { weeklyServices } from "@/components/schedules-section";
+import { ministries } from "@/lib/ministries";
 
 const FOUNDING_YEAR = 1986;
-const WEEKLY_GATHERINGS = 5;
-const MINISTRY_COUNT_LABEL = "5+";
 
 export default function StatsSection() {
   const years = new Date().getFullYear() - FOUNDING_YEAR;
+  const stats = [
+    { value: years, label: `años en la Colonia Zacamil, desde ${FOUNDING_YEAR}` },
+    { value: ministries.length, label: "ministerios" },
+    { value: weeklyServices.length, label: "encuentros cada semana" },
+  ];
 
   return (
-    <section
-      className="relative overflow-hidden border-t border-[var(--color-rule)] py-20 dark:border-slate-800 sm:py-32"
-      style={{ background: "var(--color-accent)" }}
-    >
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -right-10 -top-16 select-none font-serif text-[16rem] font-bold leading-none text-white/[0.06] sm:text-[24rem]"
-      >
-        {FOUNDING_YEAR}
-      </span>
-
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="grid grid-cols-1 items-end gap-10 lg:grid-cols-[auto_1fr]">
-          <p className="font-serif text-7xl font-bold leading-none text-white sm:text-8xl lg:text-9xl">
-            {years}
-            <span className="ml-3 align-top text-2xl font-semibold text-[var(--color-gold)] sm:text-3xl">
-              años
+    <section aria-label="IBERZ en cifras" className="bg-accent text-paper dark:bg-accent-pale dark:text-ink">
+      <ul className="shell grid gap-6 py-10 md:grid-cols-3 md:gap-10 md:py-14">
+        {stats.map((stat) => (
+          <li
+            key={stat.label}
+            className="flex items-center gap-5 max-md:flex-wrap md:flex-col md:items-start md:gap-2 xl:flex-row xl:items-center xl:gap-5 border-t border-current/25 pt-6 first:border-0 first:pt-0 md:border-l md:border-t-0 md:pl-10 md:pt-0 md:first:pl-0"
+          >
+            <span className="min-w-[2ch] font-display text-7xl font-bold leading-none tracking-[-0.04em] lg:text-8xl 2xl:text-9xl">
+              {stat.value}
             </span>
-          </p>
-          <p className="max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl">
-            Desde <strong className="font-bold text-white">{FOUNDING_YEAR}</strong>, Dios nos ha
-            permitido servir a la Colonia Zacamil sin interrupción: hoy somos{" "}
-            <strong className="font-bold text-white">{MINISTRY_COUNT_LABEL} ministerios</strong>{" "}
-            activos que sostienen{" "}
-            <strong className="font-bold text-white">{WEEKLY_GATHERINGS} encuentros</strong> cada
-            semana.
-          </p>
-        </Reveal>
-      </div>
+            <span className="max-w-[16ch] max-md:flex-1 max-md:basis-28 text-lg font-medium leading-snug 2xl:text-2xl">{stat.label}</span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

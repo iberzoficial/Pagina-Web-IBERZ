@@ -1,161 +1,173 @@
 @import "tailwindcss";
 
-/*
-  Hace que dark: utilities se activen SOLO cuando <html> tiene la clase "dark",
-  en lugar del comportamiento por defecto de Tailwind v4 (prefers-color-scheme).
-  Sin esta línea, el modo oscuro del sistema operativo siempre activa dark:.
-*/
+/* dark: responde a la clase "dark" de <html>, no a prefers-color-scheme. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ── Variables de color ─────────────────────────────────────── */
-/* Paleta fiel al logo IBERZ: musgo oscuro + oro cálido (páginas de Biblia) + pergamino */
+/* Paleta: musgo del logo + buganvilia del jardín del templo. */
 :root {
-  --background: #faf6ec;
-  --foreground: #2a2a1f;
-  --church-50:  #f4f1df;
-  --church-100: #e8e2be;
-  --church-200: #d4c98f;
-  --church-400: #9c8a3f;
-  --church-500: #6e7d3f;
-  --church-600: #5c7140;
-  --church-700: #4b5d34;
-  --church-800: #374528;
-  --church-900: #263019;
+  color-scheme: light;
+  --gutter: clamp(min(1.25rem, 6.25vw), 5vw, 6rem);
+  --paper: #fafcf7;
+  --paper-2: #eef3e8;
+  --rule: #d9e1d2;
+  --ink: #162019;
+  --ink-2: #4f5d52;
+  --accent: #3f6235;
+  --accent-dim: #2e4a27;
+  --accent-pale: #dde8d3;
+  --bloom: #c4307c;
+  --bloom-dim: #a3255f;
+  --deep: #14241a;
+  --deep-2: #1c3023;
+  --deep-rule: #2b4232;
 }
 
 .dark {
-  --background: #1c1b13;
-  --foreground: #ece6d2;
-  --church-50:  #23291a;
-  --church-100: #2e3420;
-  --church-200: #3a4428;
-  --church-400: #9fb36b;
-  --church-500: #b7c98a;
-  --church-600: #cfdba8;
-  --church-700: #9fb36b;
-  --church-800: #d7e0b8;
-  --church-900: #ecf0dd;
+  color-scheme: dark;
+  --paper: #0f1511;
+  --paper-2: #161f18;
+  --rule: #27332a;
+  --ink: #edf3e9;
+  --ink-2: #a9b8ac;
+  --accent: #9cc48a;
+  --accent-dim: #7fa86e;
+  --accent-pale: #1d2b20;
+  --bloom: #f06ba8;
+  --bloom-dim: #d9528f;
+  --deep: #0a0f0b;
+  --deep-2: #121a14;
+  --deep-rule: #232f26;
 }
 
-/* ── Tema en Tailwind ───────────────────────────────────────── */
+/* Secciones oscuras: reasigna los tokens para que las mismas utilidades funcionen sobre `deep`. */
+.on-deep {
+  --paper: var(--deep);
+  --paper-2: var(--deep-2);
+  --rule: var(--deep-rule);
+  --ink: #edf3e9;
+  --ink-2: #a9b8ac;
+  --accent: #9cc48a;
+  --accent-dim: #7fa86e;
+  --accent-pale: var(--deep-rule);
+  --bloom: #f06ba8;
+  --bloom-dim: #e55f9d;
+  background: var(--deep);
+  color: var(--ink);
+}
+
+/* With enlarged text, rem spacing would starve narrow screens. The vw cap only
+   applies there: at a 16px root it is inactive from 320px up. */
+@theme {
+  --spacing: min(0.25rem, 1.25vw);
+}
+
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-rule: var(--rule);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-accent: var(--accent);
+  --color-accent-dim: var(--accent-dim);
+  --color-accent-pale: var(--accent-pale);
+  --color-bloom: var(--bloom);
+  --color-bloom-dim: var(--bloom-dim);
+  --color-deep: var(--deep);
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
 }
 
-/* ── Base ───────────────────────────────────────────────────── */
-html {
-  scroll-behavior: smooth;
-}
+/* Contenedor único: header, secciones y footer comparten los mismos bordes.
+   En `components` para que las utilidades px-/pr- puedan sobrescribirlo. */
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 1760px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
-  /* Transición suave al cambiar de tema */
-  transition: background-color 0.3s ease, color 0.3s ease;
-  position: relative;
-}
-
-/* Grano sutil de papel: rompe el plano uniforme de los fondos por defecto */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-.dark body::before {
-  opacity: 0.05;
-}
-
-.font-serif {
-  font-family: var(--font-serif-display), Georgia, serif;
-  font-variation-settings: "SOFT" 40, "opsz" 72;
-}
-
-/* ── Parallax del hero ──────────────────────────────────────── */
-/* background-attachment: fixed se activa solo con puntero fino (desktop);
-   en touch (la mayoría del tráfico) se evita el jank conocido de iOS Safari */
-.hero-parallax {
-  background-attachment: scroll;
-}
-@media (hover: hover) and (pointer: fine) {
-  .hero-parallax {
-    background-attachment: fixed;
+  /* Para filas cuyo medio sangra al borde derecho: alinea el texto con `shell`. */
+  .shell-start {
+    padding-left: max(var(--gutter), calc((100% - 1760px) / 2 + var(--gutter)));
   }
 }
 
-/* ── Entrada del hero ───────────────────────────────────────── */
+@layer base {
+  /* Keeps anchors and focused elements clear of the sticky header and mobile bar. */
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  @media (width < 48rem) {
+    html {
+      scroll-padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+    }
+  }
+
+  /* Without this, scroll-padding-top makes focusing a header link scroll the page. */
+  header :focus {
+    scroll-margin-top: -5rem;
+  }
+
+  body {
+    overflow-wrap: break-word;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--bloom);
+    outline-offset: 3px;
+  }
+
+  /* Let flex and grid children shrink so long words wrap instead of widening the page. */
+  :where(main, footer) :where(div, article, ul, li, a, span, h2, p) {
+    min-width: 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Entrada del hero */
+  .animate-fade-up {
+    /* Longhands: the shorthand would reset the animation-delay utilities. */
+    animation-name: fade-up;
+    animation-duration: 0.7s;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+    animation-fill-mode: both;
+  }
+}
+
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.animate-fade-up {
-  opacity: 0;
-  animation: fade-up 0.9s var(--ease-back) forwards;
-}
-@media (prefers-reduced-motion: reduce) {
-  .animate-fade-up {
-    opacity: 1;
-    animation: none;
+    transform: translateY(16px);
   }
 }
 
-/* ── Scrollbar personalizado ────────────────────────────────── */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 8px;
-}
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: #0f172a;
-  border-radius: 999px;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: var(--church-700);
-  border-radius: 999px;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: var(--church-500);
+/* Corte diagonal del hero: la pendiente de los dos frontones del templo. */
+.gable-clip {
+  clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%);
 }
 
-/* ── Tokens semánticos ──────────────────────────────────────── */
-/* macrostructure: boletín dominical · tono: cálido-institucional · anchor: musgo + oro */
-:root {
-  --color-paper:       #faf6ec;
-  --color-paper-2:     #f3ecd9;
-  --color-ink:         #2a2a1f;
-  --color-ink-2:       #5b5a48;
-  --color-accent:      #4b5d34;
-  --color-accent-dim:  #3b4a28;
-  --color-accent-pale: #e8e6cf;
-  --color-rule:        #dcd3b8;
-  --color-gold:        #c79a3b;
-  --color-gold-dim:    #a87e2c;
-  --color-charcoal:    #1c1b13;
-  --color-charcoal-2:  #27251a;
-  --color-charcoal-3:  #332f20;
-  --color-charcoal-rule: #3a3826;
-  --ease-out:          cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-back:         cubic-bezier(0.34, 1.56, 0.64, 1);
-  --dur-short:         180ms;
+/* Segundo y último uso de la diagonal: la sección del versículo. */
+.gable-top {
+  clip-path: polygon(0 clamp(2rem, 6vw, 7rem), 100% 0, 100% 100%, 0 100%);
 }
-.dark {
-  --color-paper:       #211f15;
-  --color-paper-2:     #2a2819;
-  --color-ink:         #f1ecda;
-  --color-ink-2:       #c3bc9e;
-  --color-rule:        #3a3826;
-  --color-accent-pale: #2e3420;
-  --color-gold:        #d8b35c;
-  --color-gold-dim:    #c79a3b;
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
 }

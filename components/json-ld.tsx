@@ -1,4 +1,19 @@
+import { weeklyServices } from "@/components/schedules-section";
 import { absoluteUrl, siteConfig } from "@/lib/site";
+
+// Closing times are not shown on the page, so they live here.
+const openingDays: Record<string, { dayOfWeek: string; closes: string }> = {
+  Domingo: { dayOfWeek: "Sunday", closes: "12:00" },
+  Martes: { dayOfWeek: "Tuesday", closes: "20:00" },
+  Sábado: { dayOfWeek: "Saturday", closes: "17:00" },
+};
+
+/** "2:30 PM" -> "14:30" */
+function to24h(time: string): string {
+  const [, hours, minutes, period] = time.match(/(\d+):(\d+) (AM|PM)/)!;
+  const hour = (Number(hours) % 12) + (period === "PM" ? 12 : 0);
+  return `${String(hour).padStart(2, "0")}:${minutes}`;
+}
 
 const churchJsonLd = {
   "@context": "https://schema.org",
@@ -16,32 +31,12 @@ const churchJsonLd = {
     addressCountry: siteConfig.address.addressCountry,
   },
   sameAs: siteConfig.sameAs,
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: "Sunday",
-      opens: "08:00",
-      closes: "12:00",
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: "Tuesday",
-      opens: "18:00",
-      closes: "20:00",
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: "Thursday",
-      opens: "18:30",
-      closes: "20:30",
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: "Saturday",
-      opens: "14:30",
-      closes: "17:00",
-    },
-  ],
+  openingHoursSpecification: weeklyServices.map((service) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: openingDays[service.day].dayOfWeek,
+    opens: to24h(service.time),
+    closes: openingDays[service.day].closes,
+  })),
 };
 
 export default function JsonLd() {

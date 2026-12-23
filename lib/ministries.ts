@@ -29,7 +29,7 @@ export const ministries: Ministry[] = [
       "Espacio de formación bíblica, comunión y actividades para la nueva generación de la iglesia.",
     description:
       "El Club Bíblico de IBERZ reúne a prejóvenes y jóvenes cada semana para estudiar la Palabra, compartir en comunidad y crecer juntos en la fe. A través de devocionales, dinámicas y enseñanza bíblica, buscamos formar discípulos firmes que amen a Cristo y sirvan con integridad en su entorno.",
-    schedules: [{ label: "Reunión semanal", time: "Sábados · 2:30 PM" }],
+    schedules: [{ label: "Reunión semanal", time: "Sábados, 2:30 PM" }],
     highlights: [
       "Estudio bíblico adaptado a jóvenes",
       "Actividades de integración y servicio",
@@ -65,8 +65,8 @@ export const ministries: Ministry[] = [
     description:
       "Mujeres Virtuosas es el ministerio femenino de IBERZ, orientado a fortalecer la fe, el servicio y la unidad entre hermanas. A través de reuniones periódicas, desayunos de convivencia y tiempos de oración, buscamos edificar vidas conforme a la Palabra y animarnos mutuamente en el caminar cristiano.",
     schedules: [
-      { label: "Reunión de mujeres", time: "2.º sábado del mes · 3:00 PM" },
-      { label: "Desayuno de mujeres", time: "Último sábado del mes · 8:30 AM" },
+      { label: "Reunión de mujeres", time: "2.º sábado del mes, 3:00 PM" },
+      { label: "Mañanas de Café", time: "Último sábado del mes, 8:30 AM" },
     ],
     highlights: [
       "Edificación bíblica entre hermanas",
